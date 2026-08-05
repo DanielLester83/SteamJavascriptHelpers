@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Slideshow
 // @namespace   Violentmonkey Scripts
-// @version     1.0.0
+// @version     1.0.1
 // @grant       GM_registerMenuCommand
 // @grant       GM_unregisterMenuCommand
 // @grant       GM_addValueChangeListener
@@ -119,6 +119,18 @@ if ( enabled && array [ pointer ] == url ) {
 
 
 document.addEventListener('keydown', (event) => {
+  let target = event.target;
+  let tag = (target && target.tagName ? target.tagName.toLowerCase() : '');
+
+  let isTextInput =
+    tag === 'input' ||
+    tag === 'textarea' ||
+    tag === 'select' ||
+    (target && target.isContentEditable);
+
+  if (isTextInput) return;
+
+   
     switch(event.key){
       case '+' : delay + delayStep ;
                  break;
